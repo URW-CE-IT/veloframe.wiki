@@ -17,7 +17,7 @@ This repository includes the necessary WebFramework source (inside WebFramework/
 ### Project Structure
 
 A WebFramework Project uses the following Project Structure:
-`
+```
 ├── index.php (Main Project Index)
 ├── .htaccess (Necessary to Rewrite all Requests to Index)
 ├── pages
@@ -27,12 +27,12 @@ A WebFramework Project uses the following Project Structure:
 │   │   ├── (Your Template Components as .htm files here)
 │   ├── (Your Templates as .htm files here)
 └── WebFramework (WebFramework classes and dependencies)
-`
+```
 
 ### Setting up your Project Index
 To ensure that all requests are properly handled by your index.php, you will first have to create a .htaccess file.
 Below is a basic .htaccess File which rewrites all requests from the root directory of a domain to the project index and allows bypasses for Requests to `img`, `css` and `js` Folders.
-`
+```
 RewriteEngine On
 # Please change the RewriteBase to the Base Directory of your public domain path to WebFramework (e.G. example.org/webframework/ -> RewriteBase /webframework/)
 RewriteBase /
@@ -44,7 +44,7 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 
 RewriteRule ^(.*)$ index.php?rpath=$1 [QSA,L]
-`
+```
 
 To include the WebFramework dependencies in your index.php, you can include the autoload.php file in the WebFramework/ directory.
 `include_once("WebFramework/autoload.php");`
@@ -56,7 +56,7 @@ WebFramework requires the following three constants to be set:
 
 All Pages need to be registered with their respective URI in a RoutingHandler by calling the register() function and passing the respective page controller.
 The request URI can then finally be handed to the handle() function of the RoutingHandler. The RoutingHandler will select the correct page controller to handle the request and return the rendered HTML to be output.
-`
+```
 $path = "index";
 if(isset($_GET["rpath"])){
     $path = $_GET["rpath"];
@@ -67,5 +67,5 @@ $rh = new WF\RoutingHandler();
 $rh->register("index", new IndexHandler());
 
 echo $rh->handle($path);
-`
+```
 
