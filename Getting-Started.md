@@ -49,23 +49,25 @@ RewriteRule ^(.*)$ index.php?rpath=$1 [QSA,L]
 To include the WebFramework dependencies in your index.php, you can include the autoload.php file in the WebFramework/ directory.
 `include_once("WebFramework/autoload.php");`
 
-WebFramework requires the following three constants to be set:
-* `PROJ_DIR`, which is set to the Project root directory, in order for the Template Engine to be able to find your resource files
-* `DEBUG`, which defines the WebFramework debug level (0 for no debug info, 2 for most detailed)
-* `ALLOW_INLINE_COMPONENTS`, which can be used to enable (TRUE) or disable (FALSE) inline template component processing. Can be disabled if inline processing is not required and high performance is crucial.
-
 All Pages need to be registered with their respective URI in a RoutingHandler by calling the register() function and passing the respective page controller.
-The request URI can then finally be handed to the handle() function of the RoutingHandler. The RoutingHandler will select the correct page controller to handle the request and return the rendered HTML to be output.
+You can also let the Server automatically discover and register page handlers if they have a routing classifier set before your handler class definition:
 ```
-$path = "index";
-if(isset($_GET["rpath"])){
-    $path = $_GET["rpath"];
-}
+# @route index
+class IndexHandler extends WF\DefaultPageController { ...
+```
+Before serving the request, the server requires a RoutingHandler. To attach your routing handler, you can use the `attachRoutingHandler(RoutingHandler)` function of the Server. If you have the `AUTO_FIND_PAGES` flag set in the config, the Server will now begin discovering and attaching pages.
 
-$rh = new WF\RoutingHandler();
+Finally, to serve the request, call the serve() function of the Server. It will output directly using echo, so there is no return value provided.
 
-$rh->register("index", new IndexHandler());
 
-echo $rh->handle($path);
+Full Example index.php:
+```
+include_once("WebFramework/autoload.php");
+
+use WebFramework as WF;
+
+$server = new WF\Server();
+$server->attachRoutingHandler(new WF\RoutingHandler());
+$server->serve();
 ```
 
