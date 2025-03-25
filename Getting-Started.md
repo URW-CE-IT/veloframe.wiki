@@ -55,7 +55,7 @@ You can also let the Server automatically discover and register page handlers if
 # @route index
 class IndexHandler extends WF\DefaultPageController { ...
 ```
-Before serving the request, the server requires a RoutingHandler. To attach your routing handler, you can use the `attachRoutingHandler(RoutingHandler)` function of the Server. If you have the `AUTO_FIND_PAGES` flag set in the config, the Server will now begin discovering and attaching pages.
+Before serving the request, the server requires a RoutingHandler. To attach your routing handler, you can use the `setRoutingHandler(RoutingHandler)` function of the Server. If you have the `AUTO_FIND_PAGES` flag set in the config, the Server will now begin discovering and attaching pages. (If you get and re-set the Routing Handler, it will not re-discover the pages. If you need to manually re-discover pages, call the discoverPages() function).
 
 Finally, to serve the request, call the serve() function of the Server. It will output directly using echo, so there is no return value provided.
 
